@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Image Switcher</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg1:#eef2ff;
+      --card:#ffffff;
+      --accent:#2a5298;
+      --muted:#666;
+      --radius:14px;
+      --shadow: 0 8px 30px rgba(10,20,40,0.12);
+    }
+
+    /* page */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #f6f9ff, #eef2ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      color:var(--muted);
+    }
+
+    /* switcher card */
+    .switcher {
+      width:clamp(320px,42vw,520px);
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-items:center;
+    }
+
+    .switcher .title{
+      font-size:1.05rem;
+      color:var(--accent);
+      font-weight:600;
+      text-align:center;
+    }
+
+    /* image area */
+    .image-wrap{
+      width:100%;
+      background:linear-gradient(180deg, rgba(42,82,152,0.04), rgba(42,82,152,0.02));
+      border-radius:10px;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px;
+    }
+
+    /* responsive image that preserves aspect ratio */
+    .image-wrap img{
+      display:block;
+      width:100%;
+      max-height:360px;
+      object-fit:cover; /* or 'contain' if you prefer letterboxing */
+      border-radius:8px;
+      transition: opacity .28s ease, transform .28s ease;
+      will-change: opacity, transform;
+    }
+
+    /* controls */
+    .controls{
+      width:100%;
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      align-items:center;
+    }
+
+    button{
+      appearance:none;
+      -webkit-appearance:none;
+      border:0;
+      background:var(--accent);
+      color:#fff;
+      padding:10px 18px;
+      border-radius:999px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(42,82,152,0.14);
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+
+    button:active{ transform: translateY(2px) scale(.995); box-shadow: 0 3px 10px rgba(42,82,152,0.12) }
+    button:focus{ outline:4px solid rgba(42,82,152,0.12) }
+
+    /* small caption */
+    .meta{
+      font-size:.9rem;
+      color:#8a8f98;
+      text-align:center;
+    }
+
+    /* small-screen tweaks */
+    @media (max-width:420px){
+      .image-wrap img{ max-height:240px }
+      .switcher{ padding:14px; gap:10px }
+    }
+  </style>
+</head>
+<body>
+  <main class="switcher" role="region" aria-label="Image switcher">
+    <div class="title">Image Switcher</div>
+
+    <!-- image area: JS should change the `src` of the img with id="displayImg" -->
+    <div class="image-wrap" aria-hidden="false">
+      <!-- put a valid starting image path here -->
+      <img id="displayImg" src="https://www.bing.com/th/id/OIP.oKcp3BCCOEEyBw2G9h7eQgHaE7?w=265&h=211&c=8&rs=1&qlt=90&o=6&pid=3.1&rm=2" alt="Switchable image">
+    </div>
+
+    <!-- controls: JS should listen on #nextBtn and cycle images -->
+    <div class="controls">
+      <button id="nextBtn" type="button">Next Image</button>
+    </div>
+
+    <div class="meta">Click “Next Image” to cycle through the pictures.</div>
+  </main>
+
+  <script>
+	let changeImage = ['first.jpg','second.jpg','third.jpg','forth.jpg'];
+
+	let displayImg = document.getElementById('displayImg');
+	let nextBtn = document.getElementById('nextBtn');
+	let index = 0;
+
+	nextBtn.addEventListener('click', function(){
+		let imageInd = (index + 1) % changeImage.length;
+		displayImg.src = changeImage[imageInd];
+		index = imageInd;
+	});
+
+  </script>
+</body>
+</html>
